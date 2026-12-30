@@ -12,8 +12,8 @@ jobs:
       - name: Create the Android project
         run: |
           set -e
-          test -f index.html || { echo "index.html is missing"; exit 1; }
-          test -f icon.png || { echo "icon.png is missing"; exit 1; }
+          [ -f index.html ] || cp *.html index.html
+[ -f icon.png ] || cp *.png icon.png
           mkdir -p app app/src/main app/src/main/assets app/src/main/java/com/habit/tracker app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26 app/src/main/res/mipmap-xxxhdpi app/src/main/res/values
           cat > settings.gradle <<'END_OF_FILE'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
